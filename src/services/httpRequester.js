@@ -21,6 +21,10 @@ axios.interceptors.response.use( res => res, async err => {
                 accountStore.logout();
             }
         } else {
+            const message = err.response.data?.message
+                ? err.response.data?.message
+                : err.response.data;
+
             const globalErrorStore = useGlobalErrorStore();
             globalErrorStore.setErrorMessage(err.response.data?.message
             );
